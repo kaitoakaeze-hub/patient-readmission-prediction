@@ -1,24 +1,24 @@
-# Predicting 30-Day Hospital Readmission in Diabetic Patients
+Predicting 30-Day Hospital Readmission in Diabetic Patients
 
 A machine learning project that predicts whether a diabetic patient will be readmitted to hospital within 30 days of discharge, using 10 years of US hospital records.
 
-## Why this matters
+Why this matters
 Unplanned readmissions are costly and often preventable. A model that flags high-risk patients at discharge could help hospitals target follow-up care. This project is a first step toward health-tech and digital health applications.
 
-## Dataset
-- **Source:** UCI "Diabetes 130-US Hospitals for Years 1999-2008"
-- **Target:** readmitted within 30 days (1) or not (0). About 11% of patients are readmitted, so the classes are imbalanced.
+ Dataset
+- Source: UCI "Diabetes 130-US Hospitals for Years 1999-2008"
+- Target: readmitted within 30 days (1) or not (0). About 11% of patients are readmitted, so the classes are imbalanced.
 
 ## Method
-1. **Cleaning:** replaced "?" with missing values and dropped columns that were mostly empty (`weight`, `payer_code). Missing lab tests were treated as "Not tested", since a missing test is informative.
-2. **Avoiding data leakage:**
+1. Cleaning: replaced "?" with missing values and dropped columns that were mostly empty (`weight`, `payer_code). Missing lab tests were treated as "Not tested", since a missing test is informative.
+2. Avoiding data leakage:**
    - Removed the original `readmitted` column once the target was built.
    - Kept only each patient's first visit, so one patient never appears in both the training and test sets.
    - Removed patients who died or were discharged to hospice, since they cannot be readmitted.
 3. **Modelling:** 69,990 patients split 80/20 (55,992 train, 13,998 test). Compared a logistic regression baseline against gradient boosting.
 4. **Evaluation:** ROC-AUC and recall on the readmitted class. Accuracy is misleading here, because a model that predicts "no readmission" for everyone would be about 89% accurate and useless.
 
-## Results
+Results
 
 | Model | ROC-AUC | Recall (readmitted) |
 |---|---|---|
@@ -29,27 +29,27 @@ Gradient boosting gave a modest improvement in ROC-AUC. Both models catch about 
 
 ## What drives readmission
 Permutation importance on the test set shows the strongest predictors are:
-1. **Discharge disposition** (where the patient goes after discharge)
-2. **Number of previous inpatient stays**
-3. **Primary diagnosis**
+1. Discharge disposition** (where the patient goes after discharge)
+2. Number of previous inpatient stays**
+3. Primary diagnosis
 
 Patient history and the discharge plan matter more than what happened during the stay. The model shows what predicts readmission. It does not show what causes it.
 
-## Limitations
+ Limitations
 - Precision for the readmitted class is low (about 0.13 to 0.14), so many flagged patients would not actually return. The model would suit screening, not a final decision.
 - Data covers US hospitals from 1999 to 2008 and may not reflect current practice or other health systems.
 - No hyperparameter tuning yet.
 
-## Next steps
+ Next steps
 - Tune the model and test other thresholds
 - Add a simple Streamlit app for risk prediction
 - Use SHAP for patient-level explanations
 
-## Tools
+Tools
 Python, pandas, scikit-learn, matplotlib, Google Colab
 
-## Files
+ Files
 - readmission_prediction.ipynb`: full analysis notebook
 
-## Author
+ Author
 Akaeze-Ukponu Kaitochukwu | Microbiology graduate and data analyst
